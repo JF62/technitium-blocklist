@@ -62,7 +62,7 @@ jobs:
                    technitium-blocklist-compact.txt technitium-blocklist-adblock.txt; do
             ok=0
             for attempt in 1 2 3 4 5; do
-              if curl -fsSL --max-time 600 -o "published/$f" "$base/$f"; then ok=1; break; fi
+              if curl -fsSL --max-time 600 -o "published/$f" "$base/$f?run=$GITHUB_RUN_ID"; then ok=1; break; fi
               echo "retry $attempt for $f (asset may still be propagating)"
               sleep 10
             done
