@@ -57,7 +57,7 @@ jobs:
         run: |
           set -eu
           mkdir -p published
-          base="https://github.com{GITHUB_REPOSITORY}/releases/download/blocklist"
+          base="https://github.com"
           for f in build-report.json technitium-blocklist.txt \
                    technitium-blocklist-compact.txt technitium-blocklist-adblock.txt; do
             ok=0
@@ -80,6 +80,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Deleting all completed build.yml runs except the 3 most recent..."
-          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/runs?per_page=100" \
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?per_page=100" \
             --jq '[.workflow_runs[] | select(.status == "completed")] | .[3:] | .[].id' \
-          | xargs -r -n1 -I{} gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/{}"
+          | xargs -r -n1 -I{} gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/runs/{}"
