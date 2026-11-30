@@ -54,20 +54,19 @@ jobs:
       # release assets back over HTTP and re-run the same invariant test on them.
       # Catches a broken redirect, a stale asset, or a corrupted upload.
       - name: Verify published artifacts (delivery path)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
           mkdir -p published
-          base="https://github.com"
-          for f in build-report.json technitium-blocklist.txt \
-                   technitium-blocklist-compact.txt technitium-blocklist-adblock.txt; do
-            ok=0
-            for attempt in 1 2 3 4 5; do
-              if curl -fsSL --max-time 600 -o "published/$f" "$base/$f?run=$GITHUB_RUN_ID"; then ok=1; break; fi
-              echo "retry $attempt for $f (asset may still be propagating)"
-              sleep 10
-            done
-            [ "$ok" = 1 ] || { echo "ERROR: could not download $f from the release"; exit 1; }
-          done
+          gh release download blocklist \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir published \
+            --pattern "build-report.json" \
+            --pattern "technitium-blocklist.txt" \
+            --pattern "technitium-blocklist-compact.txt" \
+            --pattern "technitium-blocklist-adblock.txt" \
+            --clobber
           python3 tests/test_output.py published
 
       - name: Job summary
