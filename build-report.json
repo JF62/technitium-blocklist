@@ -1,0 +1,91 @@
+{
+ "generated_at": "2026-12-26T11:30:38Z",
+ "content_sha256": "dba17de3af5483371996dd3791ae807f67951b8d0cc7e2da94f0448dcce3e9a6",
+ "totals": {
+  "sources_configured": 37,
+  "sources_used": 5,
+  "domains_parsed": 1140955,
+  "unique": 1091513,
+  "exact_duplicates": 49442,
+  "allowlist_removed": 0,
+  "safety_dropped": 0,
+  "compact": 1090440,
+  "compact_saved": 1073,
+  "adblock": 1090440
+ },
+ "sources": [
+  {
+   "name": "hagezi-tif",
+   "url": "https://hagezi-mirror.dnsbunker.org/adblock/tif.txt",
+   "category": "security",
+   "bytes": 17875115,
+   "domains_parsed": 853564,
+   "new_unique": 814425,
+   "duplicates": 39139,
+   "safety_dropped": 0,
+   "exceptions": 0,
+   "invalid": {},
+   "skipped": {},
+   "seconds": 5.1
+  },
+  {
+   "name": "hagezi-pro-plus",
+   "url": "https://hagezi-mirror.dnsbunker.org/adblock/pro.plus.txt",
+   "category": "ads",
+   "bytes": 6299973,
+   "domains_parsed": 276687,
+   "new_unique": 276687,
+   "duplicates": 0,
+   "safety_dropped": 0,
+   "exceptions": 0,
+   "invalid": {},
+   "skipped": {},
+   "seconds": 2.5
+  },
+  {
+   "name": "smarttv",
+   "url": "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV.txt",
+   "category": "tracking",
+   "bytes": 16594,
+   "domains_parsed": 498,
+   "new_unique": 392,
+   "duplicates": 106,
+   "safety_dropped": 0,
+   "exceptions": 0,
+   "invalid": {},
+   "skipped": {
+    "multi-token": 4
+   },
+   "seconds": 0.0
+  },
+  {
+   "name": "hagezi-fake",
+   "url": "https://hagezi-mirror.dnsbunker.org/adblock/fake.txt",
+   "category": "security",
+   "bytes": 199893,
+   "domains_parsed": 9666,
+   "new_unique": 8,
+   "duplicates": 9658,
+   "safety_dropped": 0,
+   "exceptions": 0,
+   "invalid": {},
+   "skipped": {},
+   "seconds": 0.3
+  },
+  {
+   "name": "tiktok",
+   "url": "https://hagezi-mirror.dnsbunker.org/adblock/native.tiktok.txt",
+   "category": "ads",
+   "bytes": 18066,
+   "domains_parsed": 540,
+   "new_unique": 1,
+   "duplicates": 539,
+   "safety_dropped": 0,
+   "exceptions": 0,
+   "invalid": {},
+   "skipped": {},
+   "seconds": 0.2
+  }
+ ],
+ "dropped_dangerous": []
+}
